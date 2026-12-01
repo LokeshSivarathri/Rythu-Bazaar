@@ -1,7 +1,5 @@
 {
   "version": 2,
-  "public": true,
-  "name": "rythu-bazaar-frontend",
   "cleanUrls": true,
   "routes": [
     {
@@ -10,4 +8,3 @@
     }
   ]
 }
-
