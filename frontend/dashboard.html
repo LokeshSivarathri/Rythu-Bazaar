@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rythu Bazaar — AI Vegetable Recognition System</title>
+
+  <!-- Font & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Redirect to login page (index.html) if user is not logged in -->
+  <script>
+    if (!localStorage.getItem("rythu_user")) {
+      window.location.replace("index.html");
+    }
+  </script>
+</head>
+
+<body>
+
+  <!-- =========================================================================
+       1. TOP NAVIGATION BAR (Inspired by Digi Rythu Bazaar)
+       Strict Constraint: NO Login or Register buttons per project requirements.
+       ========================================================================= -->
+  <header class="navbar">
+    <div class="nav-container">
+
+      <!-- Brand Logo & Title -->
+      <a href="#" class="brand-logo" id="brandHomeLink">
+        <div class="logo-icon-wrap">
+          <i class="fa-solid fa-leaf"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Rythu Bazaar</span>
+          <span class="brand-sub">రైతు బజార్ • AI Fresh Market</span>
+        </div>
+      </a>
+
+      <!-- Center Navigation Links -->
+      <nav class="nav-links">
+        <a href="#home" class="nav-item">Home</a>
+        <a href="#about" class="nav-item">About Us</a>
+        <a href="#shop" class="nav-item active">Shop</a>
+        <a href="#bazaars" class="nav-item">Rythu Bazaars</a>
+        <a href="#faqs" class="nav-item">FAQ's</a>
+      </nav>
+
+      <!-- Right Action Bar: Search & Badges -->
+      <div class="nav-actions">
+        <!-- Search Bar -->
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="searchInput" placeholder="Search for vegetables, fruits..."
+            aria-label="Search produce" />
+          <button class="search-btn" id="searchBtn" title="Search">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+
+        <!-- Wishlist & Cart Badges (Count = 0) -->
+        <div class="badge-actions">
+          <button class="icon-badge-btn" id="wishlistBtn" title="Wishlist">
+            <i class="fa-regular fa-heart"></i>
+            <span class="badge-count">0</span>
+          </button>
+          <button class="icon-badge-btn" id="cartBtn" title="Cart">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="badge-count">0</span>
+          </button>
+        </div>
+
+        <!-- Backend Status Pill -->
+        <div class="backend-status-pill" id="backendPill" title="FastAPI Backend Status">
+          <span class="status-dot offline"></span>
+          <span class="status-label">AI Backend Checking...</span>
+        </div>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. SUB-BANNER / TICKER (Authentic Market Vibe)
+       ========================================================================= -->
+  <div class="market-ticker">
+    <div class="ticker-content">
+      <span><i class="fa-solid fa-seedling"></i> Direct from Local Farmers</span>
+      <span class="ticker-sep">•</span>
+      <span><i class="fa-solid fa-camera"></i> AI Powered Instant Vegetable Identification</span>
+      <span class="ticker-sep">•</span>
+      <span><i class="fa-solid fa-check-circle"></i> 15 Fresh Produce Classes Recognized at 224x224 Resolution</span>
+      <span class="ticker-sep">•</span>
+      <span><i class="fa-solid fa-bolt"></i> Real-time OpenCV & Web Camera Inference</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       3. MAIN LAYOUT: SIDEBAR + CENTER WORKSPACE
+       ========================================================================= -->
+  <div class="app-layout">
+
+    <!-- =======================================================================
+         LEFT SIDEBAR: "FARMING TYPES"
+         Items 1-5 are clean placeholder buttons showing a friendly toast.
+         Item 6 is the active "Live Cam" button.
+         ======================================================================= -->
+    <aside class="sidebar">
+      <!-- Dark Green Header Card -->
+      <div class="sidebar-header-card">
+        <div class="sidebar-header-title">
+          <i class="fa-solid fa-wheat-awn"></i>
+          <span>Farming Types</span>
+        </div>
+        <span class="badge-tag">Categories</span>
+      </div>
+
+      <!-- Categories Menu -->
+      <div class="category-menu">
+        <!-- 1. Vegetables (Default highlighted style, placeholder) -->
+        <button class="cat-btn placeholder-btn highlighted" data-category="Vegetables">
+          <span class="cat-left">
+            <i class="fa-solid fa-carrot cat-icon"></i>
+            <span class="cat-name">Vegetables</span>
+          </span>
+          <span class="cat-badge">15 Classes</span>
+        </button>
+
+        <!-- 2. Fruits (Placeholder) -->
+        <button class="cat-btn placeholder-btn" data-category="Fruits">
+          <span class="cat-left">
+            <i class="fa-solid fa-apple-whole cat-icon"></i>
+            <span class="cat-name">Fruits</span>
+          </span>
+          <i class="fa-solid fa-chevron-right cat-arrow"></i>
+        </button>
+
+        <!-- 3. Leafy Green (Placeholder) -->
+        <button class="cat-btn placeholder-btn" data-category="Leafy Green">
+          <span class="cat-left">
+            <i class="fa-solid fa-leaf cat-icon"></i>
+            <span class="cat-name">Leafy Green</span>
+          </span>
+          <i class="fa-solid fa-chevron-right cat-arrow"></i>
+        </button>
+
+        <!-- 4. Flowers (Placeholder) -->
+        <button class="cat-btn placeholder-btn" data-category="Flowers">
+          <span class="cat-left">
+            <i class="fa-solid fa-spa cat-icon"></i>
+            <span class="cat-name">Flowers</span>
+          </span>
+          <i class="fa-solid fa-chevron-right cat-arrow"></i>
+        </button>
+
+        <!-- 5. Groceries (Placeholder) -->
+        <button class="cat-btn placeholder-btn" data-category="Groceries">
+          <span class="cat-left">
+            <i class="fa-solid fa-basket-shopping cat-icon"></i>
+            <span class="cat-name">Groceries</span>
+          </span>
+          <i class="fa-solid fa-chevron-right cat-arrow"></i>
+        </button>
+
+        <div class="sidebar-divider"></div>
+
+        <!-- 6. LIVE CAM (6th Main Active Button) -->
+        <button class="cat-btn live-cam-btn active-cam" id="liveCamNavBtn">
+          <span class="cat-left">
+            <span class="cam-icon-pulse">
+              <i class="fa-solid fa-video cat-icon"></i>
+            </span>
+            <span class="cat-name">Live Cam</span>
+          </span>
+          <span class="cam-live-indicator">
+            <span class="pulse-dot"></span>
+            ACTIVE
+          </span>
+        </button>
+      </div>
+
+      <!-- Market Stats Card -->
+      <div class="sidebar-stats-card">
+        <div class="stats-head">
+          <i class="fa-solid fa-circle-nodes"></i>
+          <span>Model Architecture</span>
+        </div>
+        <p class="stats-desc">MobileNetV2 CNN trained on 15 vegetable varieties at 224x224 RGB.</p>
+        <div class="stats-mini-grid">
+          <div class="mini-stat">
+            <span class="num">15</span>
+            <span class="label">Classes</span>
+          </div>
+          <div class="mini-stat">
+            <span class="num">224px</span>
+            <span class="label">Resolution</span>
+          </div>
+          <div class="mini-stat">
+            <span class="num">&lt;50ms</span>
+            <span class="label">Inference</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- =======================================================================
+         MAIN CENTER WORKSPACE: "Live Cam — AI Vegetable Scanner"
+         ======================================================================= -->
+    <main class="main-content">
+
+      <!-- Workspace Header -->
+      <div class="scanner-header-bar">
+        <div class="scanner-title-group">
+          <h1 class="scanner-title">
+            <i class="fa-solid fa-camera-viewfinder text-primary"></i>
+            Live Cam — AI Vegetable Scanner
+          </h1>
+          <p class="scanner-subtitle">
+            Point your camera at any fresh vegetable or upload an image to identify it with deep learning.
+          </p>
+        </div>
+
+        <!-- Live Scanner Status Badge -->
+        <div class="scanner-status-badge" id="scannerStatusBadge">
+          <span class="status-indicator-dot" id="badgeDot"></span>
+          <span id="badgeText">Camera Ready</span>
+        </div>
+      </div>
+
+      <!-- Mode Selector Tabs: Live Video vs Image Upload -->
+      <div class="input-mode-tabs">
+        <button class="mode-tab active" id="tabLiveCam">
+          <i class="fa-solid fa-video"></i>
+          Live Web Cam
+        </button>
+        <button class="mode-tab" id="tabUploadImage">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          Upload Photo
+        </button>
+        <button class="mode-tab" id="tabSampleGallery">
+          <i class="fa-solid fa-images"></i>
+          Sample Vegetables (Demo)
+        </button>
+      </div>
+
+      <!-- Grid: Left Camera/Preview Box & Right Prediction Details -->
+      <div class="scanner-grid">
+
+        <!-- LEFT: Interactive Camera / Viewport Box -->
+        <div class="camera-card">
+
+          <!-- Viewport View: Video Stream or Uploaded Image -->
+          <div class="viewport-box" id="viewportBox">
+
+            <!-- Video Element for live web cam -->
+            <video id="webcamVideo" autoplay playsinline muted></video>
+
+            <!-- Hidden Processing Canvas for extracting 224x224 frames -->
+            <canvas id="frameCanvas" width="224" height="224" style="display: none;"></canvas>
+
+            <!-- Image Element for file upload preview -->
+            <img id="uploadedPreview" alt="Vegetable Preview" style="display: none;" />
+
+            <!-- Placeholder State when camera is inactive -->
+            <div class="camera-standby-overlay" id="cameraStandby">
+              <div class="standby-icon-circle">
+                <i class="fa-solid fa-camera"></i>
+              </div>
+              <h3>Camera is Idle</h3>
+              <p>Click <strong>"Start Live Cam"</strong> to begin scanning vegetables in real time.</p>
+              <button class="btn btn-primary" id="standbyStartBtn">
+                <i class="fa-solid fa-play"></i> Start Live Cam
+              </button>
+            </div>
+
+            <!-- Live HUD Reticle & Overlay (appears over live stream) -->
+            <div class="camera-hud-overlay" id="hudOverlay" style="display: none;">
+              <!-- Scanning Crosshair / Reticle -->
+              <div class="scan-reticle">
+                <div class="reticle-corner tl"></div>
+                <div class="reticle-corner tr"></div>
+                <div class="reticle-corner bl"></div>
+                <div class="reticle-corner br"></div>
+                <div class="scan-laser-line"></div>
+              </div>
+
+              <!-- Floating Pill Overlay with Vegetable Name & Confidence -->
+              <div class="live-pill-overlay" id="livePillOverlay">
+                <div class="pill-badge">
+                  <i class="fa-solid fa-sparkles"></i>
+                  <span id="pillVegName">Scanning...</span>
+                </div>
+                <span class="pill-confidence" id="pillConfidence">--%</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Controls Toolbar -->
+          <div class="camera-controls-bar">
+            <div class="btn-group-left">
+              <button class="btn btn-primary" id="startCamBtn">
+                <i class="fa-solid fa-video"></i> Start Live Cam
+              </button>
+              <button class="btn btn-danger" id="stopCamBtn" disabled>
+                <i class="fa-solid fa-stop"></i> Stop Cam
+              </button>
+              <button class="btn btn-outline" id="snapshotBtn" disabled title="Capture Single Frame">
+                <i class="fa-solid fa-camera-retro"></i> Capture
+              </button>
+            </div>
+
+            <!-- Secondary Action: Launch Desktop OpenCV Window -->
+            <div class="btn-group-right">
+              <button class="btn btn-secondary" id="launchOpencvBtn"
+                title="Launch native OpenCV GUI window with cv2.imshow()">
+                <i class="fa-solid fa-desktop"></i> Open Desktop OpenCV Window
+              </button>
+            </div>
+          </div>
+
+          <!-- Hidden File Input for Image Upload Tab -->
+          <input type="file" id="imageFileInput" accept="image/*" style="display: none;" />
+
+        </div>
+
+        <!-- RIGHT: Live Prediction Results & Rythu Bazaar Info Card -->
+        <div class="prediction-card">
+
+          <div class="pred-header">
+            <div class="pred-header-left">
+              <i class="fa-solid fa-chart-pie"></i>
+              <h3>Recognition Output</h3>
+            </div>
+            <div class="audio-toggle-wrap">
+              <label class="switch-label" title="Announce vegetable name with Voice">
+                <input type="checkbox" id="voiceAnnounceToggle" checked>
+                <span class="slider"></span>
+                <span class="switch-text"><i class="fa-solid fa-volume-high"></i> Voice</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Main Result Showcase -->
+          <div class="result-showcase" id="resultShowcase">
+            <div class="result-icon-box" id="resultIconBox">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <div class="result-text-box">
+              <div class="result-label">Detected Vegetable</div>
+              <h2 class="result-title" id="resVegetableName">Awaiting Input</h2>
+              <div class="result-telugu" id="resTeluguName">కూరగాయలను కెమెరా ముందు ఉంచండి</div>
+            </div>
+          </div>
+
+          <!-- Confidence Meter -->
+          <div class="confidence-box">
+            <div class="confidence-label-row">
+              <span class="c-label"><i class="fa-solid fa-gauge-high"></i> Confidence Score</span>
+              <span class="c-value" id="resConfidence">0.0%</span>
+            </div>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="resConfidenceBar" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Produce Market Details (Rythu Bazaar Specialty) -->
+          <div class="market-meta-card" id="marketMetaCard">
+            <div class="meta-item">
+              <i class="fa-solid fa-tag text-green"></i>
+              <div class="meta-info">
+                <span class="meta-label">Market Price Est.</span>
+                <span class="meta-val" id="resPrice">--</span>
+              </div>
+            </div>
+            <div class="meta-item">
+              <i class="fa-solid fa-heart-pulse text-green"></i>
+              <div class="meta-info">
+                <span class="meta-label">Nutritional Value</span>
+                <span class="meta-val" id="resNutrients">--</span>
+              </div>
+            </div>
+            <div class="meta-item">
+              <i class="fa-solid fa-fire text-green"></i>
+              <div class="meta-info">
+                <span class="meta-label">Calories</span>
+                <span class="meta-val" id="resCalories">--</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top-3 Prediction Probabilities -->
+          <div class="top3-section">
+            <div class="top3-title">
+              <i class="fa-solid fa-list-ol"></i> Top Predictions
+            </div>
+            <div class="top3-list" id="top3List">
+              <div class="top3-row empty">
+                <span>1. --</span>
+                <span>--%</span>
+              </div>
+              <div class="top3-row empty">
+                <span>2. --</span>
+                <span>--%</span>
+              </div>
+              <div class="top3-row empty">
+                <span>3. --</span>
+                <span>--%</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- =====================================================================
+           SAMPLE VEGETABLE GALLERY (Demo Section for Easy Evaluation)
+           ===================================================================== -->
+      <section class="sample-gallery-section" id="sampleGallerySection">
+        <div class="section-title-row">
+          <div>
+            <h3><i class="fa-solid fa-basket-shopping text-primary"></i> 15 Detectable Vegetable Classes</h3>
+            <p>Click any vegetable card below to run instant AI inference on high-resolution reference samples.</p>
+          </div>
+          <span class="badge-tag">Quick Test</span>
+        </div>
+
+        <div class="vegetable-chips-grid" id="vegetableChipsGrid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       4. TOAST NOTIFICATION CONTAINER
+       ========================================================================= -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
