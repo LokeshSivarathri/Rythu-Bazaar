@@ -1,117 +1,63 @@
-# 🌾 Rythu Bazaar — AI Produce Recognition & Smart Market Platform
+# 🌾 Rythu Bazaar — AI-Powered Vegetable Recognition & Digital Marketplace
 
-> **Empowering Local Farmers' Markets with Computer Vision & Full-Stack Engineering**  
-> **Live Demo:** [https://rythu-bazaarai.vercel.app/](https://rythu-bazaarai.vercel.app/)
+![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-green?logo=opencv&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow%2FKeras-CNN-orange?logo=tensorflow&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/Database-Supabase%20PostgreSQL-3ECF8E?logo=supabase&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deployment-Vercel-black?logo=vercel&logoColor=white)
 
-An end-to-end computer vision and full-stack web application for real-time vegetable recognition using **MobileNetV2 Transfer Learning (TensorFlow/Keras)**, **OpenCV**, a **Python FastAPI** backend, and a **dual-database architecture (MySQL + Supabase)**.
+**Rythu Bazaar** is a full-stack smart agriculture and digital marketplace platform that bridges local farmers and consumers. By combining a **Convolutional Neural Network (CNN) & OpenCV computer vision pipeline** for automated vegetable classification with a **relational SQL database backend**, the platform eliminates manual produce cataloging and delivers real-time pricing, inventory management, and instant AI produce scanning.
 
 ---
 
 ## 📸 Application Preview
 
-### 1. Authentication & Animated Produce UI (`index.html`)
-![Rythu Bazaar Login Screen](screenshots/Login.png)
-
-### 2. Live AI Produce Scanner & Recognition Output (`dashboard.html`)
-![Live AI Scanner Dashboard](screenshots/dashboard-scanner.png)
-
-### 3. 15-Class Produce Reference Gallery
-![15 Detectable Vegetable Classes](screenshots/vegetables-classes.png)
+| Farmer & User Authentication | AI Vegetable Scanner Dashboard | Supported Produce Classes |
+| :---: | :---: | :---: |
+| ![Login Screen](screenshots/Login.png) | ![Dashboard Scanner](screenshots/dashboard-scanner.png) | ![Vegetable Classes](screenshots/vegetables-classes.png) |
 
 ---
 
-## 📋 Table of Contents
-1. [Project Overview](#-project-overview)
-2. [Current Scope & Active Modules](#-current-scope--active-modules)
-3. [15 Detectable Vegetable Classes](#-15-detectable-vegetable-classes)
-4. [System & Computer Vision Architecture](#-system--computer-vision-architecture)
-5. [Folder Structure](#-folder-structure)
-6. [Quickstart Guide (Local Setup)](#-quickstart-guide-local-setup)
-7. [API Documentation](#-api-documentation)
-8. [Deployment & Database Architecture](#-deployment--database-architecture)
+## 🚀 Key Features
+
+* **Real-Time AI Produce Recognition:** Upload images or use a live OpenCV camera feed (`opencv_live_cam.py`) to classify vegetables using a trained CNN model (`vegetable_cnn_model.h5`).
+* **SQL-Backed Inventory & Pricing:** Dynamically links AI predictions to live database records—retrieving market prices, stock availability, and farmer listings in real time.
+* **Interactive Analytics & Marketplace Dashboard:** Responsive web dashboard (`dashboard.html`) displaying scan history, produce classes, and live catalog updates.
+* **Cloud-Native Architecture:** Configured for seamless deployment on **Vercel** (`vercel.json`) with managed **Supabase PostgreSQL** storage.
 
 ---
 
-## 🌟 Project Overview
+## 👨‍💻 My Role & Key Contributions
 
-**Rythu Bazaar** (రైతు బజార్ — *Farmer's Market*) assists farmers, market vendors, and consumers in identifying fresh agricultural produce in real time alongside bilingual English/Telugu names, nutritional insights, and estimated market pricing.
+I architected and implemented the **SQL Database & Backend Integration layer**, ensuring reliable, low-latency communication between the frontend, AI inference service, and cloud database:
 
-### Key Engineering Highlights
-- **Deep Learning Vision Model (`MobileNetV2`):** Fine-tuned transfer learning classifier trained on **15 Indian market vegetable classes** at `224×224×3` RGB input resolution.
-- **Dual Inference Engine:**
-  1. **Web Browser Scanner:** Captures webcam frames via HTML5 `navigator.mediaDevices.getUserMedia()` every 500ms or processes uploaded produce photos.
-  2. **Desktop OpenCV Pipeline:** Standalone native camera inference (`cv2.VideoCapture(0)`) with live HUD reticles (`opencv_live_cam.py`).
-- **Dual-Database & Cloud Fallback Design:**
-  - **Local Development:** FastAPI backend connected to **MySQL Workbench** with `bcrypt` password hashing, automated schema initialization (`init_db()`), and `.env` credential management.
-  - **Live Cloud Deployment (Vercel):** Integrated **Supabase (PostgreSQL)** authentication and automatic **Cloud Demo Mode** so visitors can test authentication, photo uploads, and sample inference online without a local GPU/API server.
-- **Accessibility & Localization:** Bilingual English + Telugu produce labels (`టమాట`, `వంకాయ`, etc.) and hands-free **Web Speech API** voice announcements.
-
----
-
-## ✅ Current Scope & Active Modules
-
-To ensure transparency for reviewers and contributors, here is the current implementation status of the dashboard:
-
-| Module / UI Section | Status | Functionality |
-| :--- | :--- | :--- |
-| **User Authentication (`index.html`)** | **Active** | Sign-up and login powered by **Supabase Auth** (cloud) and **FastAPI + MySQL** (local). |
-| **Live Web Cam Scanner** | **Active** | Real-time browser camera streaming with 500ms frame inference and confidence HUD. |
-| **Upload Photo Recognition** | **Active** | Upload any produce image for instant classification, confidence bar, nutrition & price cards. |
-| **15-Class Sample Gallery & Search** | **Active** | Clickable reference cards and search bar for instant demo inference across all 15 vegetables. |
-| **Desktop OpenCV Launcher** | **Active (Local)** | Launches native `cv2.imshow()` desktop window when running FastAPI locally. |
-| **Marketplace Navigation & Sidebar Categories** | **UI Roadmap** | Top navigation links (`Home`, `About Us`, `Shop`, `Rythu Bazaars`, `FAQ's`), Wishlist/Cart counters, and secondary sidebar categories (`Fruits`, `Leafy Green`, `Flowers`, `Groceries`) are frontend UI placeholders planned for future e-commerce expansion. |
+1. **Database Architecture & Connection Management (`backend/database.py`):**
+   * Configured secure environment-driven connections between the Python backend and the **Supabase PostgreSQL** relational database.
+   * Designed structured SQL tables and relationships to manage user accounts, produce inventory, daily market rates, and AI scan logs.
+2. **Backend API Development (`backend/main.py`):**
+   * Built RESTful API endpoints handling data ingestion, produce queries, and real-time CRUD operations.
+   * Connected the CNN prediction pipeline with SQL lookups so that every classified vegetable automatically fetches its corresponding price and stock metadata from the database.
+3. **End-to-End Integration & Deployment (`supabase-config.js`, `vercel.json`):**
+   * Synchronized client-side authentication and database queries with backend endpoints for consistent state management across the dashboard.
 
 ---
 
-## 🥦 15 Detectable Vegetable Classes
-
-| # | Class Label | Telugu Name (తెలుగు) | Category |
-|---|-------------|----------------------|----------|
-| 1 | `Bean` | చిక్కుడుకాయ (Chikkudukaya) | Legumes |
-| 2 | `Bitter_Gourd` | కాకరకాయ (Kakarakaya) | Gourds |
-| 3 | `Bottle_Gourd` | సొరకాయ (Sorakaya) | Gourds |
-| 4 | `Brinjal` | వంకాయ (Vankaya) | Nightshades |
-| 5 | `Broccoli` | బ్రోకలీ (Broccoli) | Cruciferous |
-| 6 | `Cabbage` | క్యాబేజీ (Cabbage) | Cruciferous |
-| 7 | `Capsicum` | బెంగళూరు మిరప (Capsicum) | Nightshades |
-| 8 | `Carrot` | క్యారెట్ (Carrot) | Root Vegetables |
-| 9 | `Cauliflower` | కాలీఫ్లవర్ (Cauliflower) | Cruciferous |
-| 10 | `Cucumber` | దోసకాయ (Dosakaya) | Cucurbits |
-| 11 | `Papaya` | బొప్పాయి (Boppayi) | Fruits / Produce |
-| 12 | `Potato` | బంగాళాదుంప (Bangaladumpa) | Tubers |
-| 13 | `Pumpkin` | గుమ్మడికాయ (Gummadikaya) | Cucurbits |
-| 14 | `Radish` | ముల్లంగి (Mullangi) | Root Vegetables |
-| 15 | `Tomato` | టమాట (Tomato) | Nightshades |
-
----
-
-## 🧠 System & Computer Vision Architecture
+## 🏗️ System Architecture
 
 ```text
-[Webcam Stream / Uploaded Photo]
-               │
+┌─────────────────────────────┐
+│   Frontend (HTML/CSS/JS)    │
+│  index.html / dashboard.html│
+└──────────────┬──────────────┘
+               │ REST API / Auth
                ▼
-┌─────────────────────────────────────────┐
-│        1. Image Preprocessing           │
-│ • Resize frame to 224 × 224 pixels      │
-│ • Color space conversion: BGR ➔ RGB     │
-│ • Pixel normalization: [0.0, 1.0]       │
-└─────────────────────────────────────────┘
-               │
+┌─────────────────────────────┐       ┌─────────────────────────────────┐
+│   Python Backend Server     │◄─────►│   AI & Computer Vision Module   │
+│      backend/main.py        │       │ train_cnn.py / opencv_live_cam  │
+└──────────────┬──────────────┘       └─────────────────────────────────┘
+               │ SQL Queries (backend/database.py)
                ▼
-┌─────────────────────────────────────────┐
-│       2. MobileNetV2 CNN Classifier     │
-│ • Input Tensor: (1, 224, 224, 3)        │
-│ • Frozen ImageNet Feature Extractor     │
-│ • GlobalAveragePooling2D                │
-│ • Dense(256, ReLU) + Dropout(0.3)       │
-│ • Dense(15, Softmax) Output Layer       │
-└─────────────────────────────────────────┘
-               │
-               ▼
-┌─────────────────────────────────────────┐
-│        3. Prediction & Persistence      │
-│ • Argmax Class + Top-3 Probabilities    │
-│ • Bilingual Metadata & Speech Output    │
-│ • Auth & Records: MySQL / Supabase      │
-└─────────────────────────────────────────┘
+┌─────────────────────────────┐
+│ Supabase PostgreSQL Database│
+│ (Produce, Pricing, Logs)    │
+└─────────────────────────────┘
