@@ -10,7 +10,7 @@ An end-to-end computer vision and full-stack web application for real-time veget
 ## 📸 Application Preview
 
 ### 1. Authentication & Animated Produce UI (`index.html`)
-![Rythu Bazaar Login Screen](screenshots/login.png)
+![Rythu Bazaar Login Screen](screenshots/Login.png)
 
 ### 2. Live AI Produce Scanner & Recognition Output (`dashboard.html`)
 ![Live AI Scanner Dashboard](screenshots/dashboard-scanner.png)
