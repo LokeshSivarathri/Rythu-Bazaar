@@ -7,38 +7,94 @@
     <title>Rythu Bazaar - Login</title>
     <link rel="stylesheet" href="style.css">
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f7f5;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #fbf6ee;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Continuous Diagonal Scrolling Line-Art Vegetable & Fruit Background */
+        .produce-bg {
+            position: fixed;
+            inset: -50%;
+            width: 200%;
+            height: 200%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.72;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%238c7f6b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Tomato --%3E%3Ccircle cx='52' cy='52' r='22'/%3E%3Cpath d='M44 31c4 5 12 5 16 0M52 25v7M47 28l-4-3M57 28l4-3'/%3E%3C!-- Carrot --%3E%3Cg transform='translate(145,28) rotate(28)'%3E%3Cpath d='M0 10 C12 10 14 22 7 54 C0 22 2 10 0 10 Z'/%3E%3Cpath d='M7 10 C4 2 0 0 -2 4M7 10 C7 0 7 -2 9 3M7 10 C11 2 15 1 15 5'/%3E%3Cpath d='M4 22h5M5 33h4'/%3E%3C/g%3E%3C!-- Brinjal / Eggplant --%3E%3Cg transform='translate(245,35) rotate(-25)'%3E%3Cpath d='M12 12 C24 12 28 36 18 52 C8 64 -2 52 2 34 C5 20 8 12 12 12 Z'/%3E%3Cpath d='M7 15 L12 8 L17 15 L12 13 Z'/%3E%3Cpath d='M12 8 L14 2'/%3E%3C/g%3E%3C!-- Capsicum / Bell Pepper --%3E%3Cg transform='translate(32,145) rotate(-12)'%3E%3Cpath d='M10 16 C4 16 2 28 5 42 C7 50 14 50 18 47 C22 50 29 50 31 42 C34 28 32 16 26 16 C22 16 20 18 18 18 C16 18 14 16 10 16 Z'/%3E%3Cpath d='M18 18 C18 11 21 8 24 9'/%3E%3C/g%3E%3C!-- Corn --%3E%3Cg transform='translate(135,135) rotate(-32)'%3E%3Cellipse cx='16' cy='28' rx='9' ry='20'/%3E%3Cpath d='M7 22 C2 32 5 46 16 50 C10 42 9 30 7 22 Z'/%3E%3Cpath d='M25 22 C30 32 27 46 16 50 C22 42 23 30 25 22 Z'/%3E%3Cpath d='M11 18h10M10 25h12M11 32h10'/%3E%3C/g%3E%3C!-- Cabbage / Lettuce --%3E%3Cg transform='translate(238,145)'%3E%3Ccircle cx='24' cy='24' r='20'/%3E%3Cpath d='M12 16 C16 10 28 10 32 18 C36 26 28 36 18 34 C10 32 8 22 12 16 Z'/%3E%3Cpath d='M16 22 C20 18 26 20 26 25'/%3E%3C/g%3E%3C!-- Pumpkin / Melon --%3E%3Cg transform='translate(42,238)'%3E%3Cellipse cx='24' cy='26' rx='22' ry='18'/%3E%3Cpath d='M24 8 C15 12 15 40 24 44M24 8 C33 12 33 40 24 44'/%3E%3Cpath d='M22 8 L25 2'/%3E%3C/g%3E%3C!-- Radish / Turnip --%3E%3Cg transform='translate(148,232) rotate(22)'%3E%3Cpath d='M16 16 C28 16 30 30 16 48 C2 30 4 16 16 16 Z'/%3E%3Cpath d='M16 16 C10 8 6 10 9 16M16 16 C16 6 20 6 18 16M16 16 C22 8 26 11 22 16'/%3E%3C/g%3E%3C!-- Chili Pepper --%3E%3Cg transform='translate(248,242) rotate(35)'%3E%3Cpath d='M8 10 C16 10 20 28 10 48 C6 40 4 22 8 10 Z'/%3E%3Cpath d='M8 10 L6 3'/%3E%3C/g%3E%3C!-- Decorative Accent Circles --%3E%3Ccircle cx='105' cy='38' r='3'/%3E%3Ccircle cx='212' cy='96' r='4'/%3E%3Ccircle cx='96' cy='198' r='3.5'/%3E%3Ccircle cx='206' cy='218' r='3'/%3E%3Ccircle cx='296' cy='112' r='3'/%3E%3Ccircle cx='18' cy='295' r='3.5'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 320px 320px;
+            animation: scrollProduce 28s linear infinite;
+        }
+
+        @keyframes scrollProduce {
+            0% {
+                transform: translate3d(0, 0, 0);
+            }
+
+            100% {
+                transform: translate3d(-320px, -320px, 0);
+            }
         }
 
         .auth-box {
-            background: #fff;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(6px);
+            padding: 34px 32px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(46, 125, 50, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(46, 125, 50, 0.14);
             width: 100%;
-            max-width: 380px;
+            max-width: 390px;
+            margin: 16px;
+        }
+
+        .brand-badge {
+            display: block;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #4e6e50;
+            margin-bottom: 6px;
         }
 
         .auth-box h2 {
             text-align: center;
             color: #2e7d32;
-            margin-bottom: 20px;
+            margin: 0 0 22px 0;
+            font-size: 24px;
         }
 
         .auth-box input {
             width: 100%;
-            padding: 12px;
+            padding: 12px 14px;
             margin: 8px 0;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            box-sizing: border-box;
+            border: 1.5px solid #d5dfd6;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #fcfefd;
+        }
+
+        .auth-box input:focus {
+            outline: none;
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+            background: #ffffff;
         }
 
         .auth-box button {
@@ -47,36 +103,52 @@
             background: #2e7d32;
             color: white;
             border: none;
-            border-radius: 6px;
+            border-radius: 8px;
             font-size: 16px;
+            font-weight: 600;
             cursor: pointer;
-            margin-top: 10px;
+            margin-top: 12px;
+            transition: background 0.2s, transform 0.1s;
         }
 
         .auth-box button:hover {
             background: #1b5e20;
         }
 
+        .auth-box button:active {
+            transform: scale(0.99);
+        }
+
         .toggle {
             text-align: center;
-            margin-top: 15px;
+            margin-top: 16px;
             color: #2e7d32;
             cursor: pointer;
             font-size: 14px;
+            font-weight: 500;
+        }
+
+        .toggle:hover {
+            text-decoration: underline;
         }
 
         #status-msg {
             text-align: center;
             margin-top: 12px;
-            font-weight: bold;
+            font-weight: 600;
             font-size: 14px;
+            min-height: 20px;
         }
     </style>
 </head>
 
 <body>
 
+    <!-- Animated Scrolling Produce Doodle Layer -->
+    <div class="produce-bg" aria-hidden="true"></div>
+
     <div class="auth-box">
+        <span class="brand-badge">Fresh Produce AI Platform</span>
         <h2 id="form-title">Rythu Bazaar Login</h2>
         <form id="auth-form">
             <input type="text" id="username" placeholder="Username" style="display: none;">
