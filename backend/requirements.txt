@@ -1,15 +1,16 @@
 # ==============================================================================
-# Rythu Bazaar — Backend Python Dependencies
+# Rythu Bazaar - Backend Python Dependencies
 # ==============================================================================
-# Fast, beginner-friendly requirements for FastAPI & Deep Learning Inference.
-# Install using: pip install -r requirements.txt
+# Install using: pip install -r backend/requirements.txt
 # ==============================================================================
 
 fastapi>=0.110.0
 uvicorn>=0.28.0
+python-multipart>=0.0.9
+mysql-connector-python>=8.3.0
+python-dotenv>=1.0.0
+bcrypt>=4.1.0
 tensorflow>=2.15.0
 opencv-python>=4.9.0
 pillow>=10.0.0
 numpy>=1.24.0
-python-multipart>=0.0.9
-

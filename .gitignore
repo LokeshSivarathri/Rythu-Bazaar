@@ -1,5 +1,13 @@
-
-dataset/
-Reference Datasets/
+.env
+# Virtual environments & Python cache
 .venv/
 __pycache__/
+*.py[cod]
+
+# Large datasets (skip if dataset exceeds GitHub 100MB limit)
+dataset/
+Reference Datasets/
+
+# OS & IDE files
+.DS_Store
+.vscode/
