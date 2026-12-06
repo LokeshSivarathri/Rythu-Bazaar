@@ -16,7 +16,7 @@ An end-to-end computer vision and full-stack web application for real-time veget
 ![Live AI Scanner Dashboard](screenshots/dashboard-scanner.png)
 
 ### 3. 15-Class Produce Reference Gallery
-![15 Detectable Vegetable Classes](screenshots/vegetable-classes.png)
+![15 Detectable Vegetable Classes](screenshots/vegetables-classes.png)
 
 ---
 
